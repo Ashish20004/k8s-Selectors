@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-affinity
+  labels:
+    env: test
+spec:
+  affinity:
+    nodeAffinity:
+    #hard rule
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - key: topology.kubernetes.io/zone # to schedule on the prefered zone
+            operator: In
+            values:
+            - us-east-1d
+            - us-east-1b
+      preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        preference:
+          matchExpressions:
+          - key: project
+            operator: In
+            values:
+            - roboshop
+      - weight: 10
+        preference:
+          matchExpressions:
+          - key: project
+            operator: In
+            values:
+            - amazon
+  containers:
+   - name: nginx
+    image: nginx
+
+        
+
+          
